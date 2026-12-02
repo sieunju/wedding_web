@@ -304,6 +304,37 @@ firebase deploy --only hosting     # 정적 파일(CSS/JS) 변경 시
 
 ---
 
+### Step 9. 서비스 종료 (예식 이후)
+
+Hosting의 모든 요청은 `serve` 함수로 전달됩니다. 따라서 **Hosting을 중지해도 함수는 자체 URL로 계속 호출할 수 있습니다.** 완전히 내리려면 함수까지 삭제하세요.
+
+#### ① Hosting 중지
+
+```bash
+firebase hosting:disable
+```
+
+- 사이트에 접속하면 "Site Not Found"가 표시됩니다.
+- 배포 이력은 남아 있어서 `firebase deploy --only hosting`으로 다시 열 수 있습니다.
+- 콘솔에서도 할 수 있습니다: Firebase 콘솔 → Hosting → 사이트 메뉴(⋮) → **Hosting 사용 중지**
+
+#### ② Functions 삭제
+
+```bash
+firebase functions:list                                    # 배포된 함수 확인
+firebase functions:delete serve --region asia-northeast3
+```
+
+#### ③ (선택) 데이터·비용 정리
+
+- **Firestore / Storage**: 청첩장 데이터와 사진은 위 단계를 거쳐도 그대로 남습니다. 개인정보가 포함되어 있으니 필요 없으면 콘솔에서 삭제하세요.
+- **커스텀 도메인**: 연결했다면 Hosting → 도메인에서 연결을 해제하고 DNS 레코드도 정리하세요.
+- **프로젝트 삭제**: 프로젝트 설정 → 일반 → **프로젝트 삭제**를 하면 모든 리소스가 함께 삭제됩니다. 30일이 지나면 복구할 수 없습니다.
+
+> `.firebaserc`에 프로젝트 ID를 설정하지 않았다면 각 명령에 `--project your-project-id`를 붙이세요.
+
+---
+
 ## A/B 템플릿 배정 동작 방식
 
 방문자에게 템플릿이 배정되는 우선순위:
